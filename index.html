@@ -229,6 +229,75 @@ footer button{text-decoration:underline;color:var(--gold-300)}
 .sheet p{font-size:15px;color:var(--cream)}
 .sheet .btn{margin-top:20px;min-height:46px}
 
+/* ============ TRUST LAYER (v2) ============ */
+.btn-gold{position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(130%);animation:shine 4.2s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(130%)}100%{transform:translateX(-130%)}}
+.btn-wa{background:#25d366;color:#04210f;box-shadow:0 10px 30px -10px rgba(37,211,102,.6)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(37,211,102,.75)}
+.btn svg.ic{width:22px;height:22px;fill:currentColor;flex:0 0 auto}
+
+.hero{padding-bottom:calc(var(--bar-h) + 96px)}
+.hero-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px;color:var(--cream)}
+.hero-trust span,.hero-trust a{display:inline-flex;align-items:center;gap:7px}
+.hero-trust span::before,.hero-trust a::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--gold-grad);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.4 14.2l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.4 14.2l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero-trust a{text-decoration:underline;text-decoration-color:var(--gold-500);text-underline-offset:4px}
+
+.trust{position:absolute;inset:auto 0 calc(var(--bar-h) + 14px) 0;overflow:hidden;border-block:1px solid var(--line);background:rgba(6,27,20,.78);backdrop-filter:blur(6px);padding:11px 0}
+.trust-track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.trust-track>div{display:flex;gap:40px;padding-inline-start:40px}
+.trust-track span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:500;color:var(--gold-300);font-size:15px}
+.trust-track span::before{content:"✦";color:var(--gold-500);font-size:12px}
+@keyframes marq{to{transform:translateX(50%)}}
+
+/* order summary card */
+.sum{display:flex;align-items:center;gap:14px;padding:12px;border:1px dashed var(--gold-500);border-radius:16px;margin-bottom:16px;background:rgba(236,201,101,.06)}
+.sum img{width:68px;height:68px;border-radius:12px;object-fit:cover;flex:0 0 auto}
+.sum .t{flex:1;font-size:14px;line-height:1.5;color:var(--cream-dim)}
+.sum .t b{display:block;font-family:var(--f-display);font-size:19px;color:var(--cream)}
+.sum .p{text-align:center;font-weight:700;color:var(--gold-300);font-size:20px;line-height:1.2;white-space:nowrap}
+.sum .p s{display:block;font-size:13px;color:var(--cream-dim);font-weight:400}
+.save{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--gold-grad);color:#1c1503;font-size:12px;font-weight:700}
+
+/* how it works */
+.how{list-style:none;display:grid;gap:12px;margin-top:22px}
+.how li{display:flex;gap:14px;align-items:flex-start}
+.order-side .how li::before{display:none}
+.how li b{flex:0 0 40px;height:40px;border-radius:50%;border:1px solid var(--gold-400);display:grid;place-items:center;font-family:var(--f-latin);font-size:20px;color:var(--gold-300)}
+.how li strong{display:block;color:var(--cream);font-size:17px}
+.how li span{color:var(--cream-dim);font-size:15px}
+.guar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.guar div{border:1px solid var(--line);border-radius:14px;padding:10px 6px;background:rgba(10,42,31,.5);text-align:center;font-size:13px;color:var(--cream-dim);line-height:1.4}
+.guar div b{display:block;color:var(--gold-300);font-size:15px}
+
+/* done state */
+.done .ok{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.done .ok::before{content:"";width:22px;height:12px;border-left:3px solid #04210f;border-bottom:3px solid #04210f;transform:rotate(-45deg) translate(2px,-3px)}
+.done .ref{display:inline-block;direction:ltr;font-family:var(--f-latin);font-size:20px;font-weight:600;color:var(--gold-300);border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin-bottom:10px}
+
+/* reviews cta */
+.rev-cta{text-align:center;margin-top:clamp(16px,3vh,28px)}
+.rev-cta p{color:var(--cream-dim);font-size:14px;margin-bottom:10px}
+
+/* FAQ */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(10,42,31,.55);transition:border-color .25s}
+.faq details[open]{border-color:var(--gold-500)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;font-weight:700;font-size:clamp(15px,1.25vw,18px);color:var(--cream)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:0 0 30px;height:30px;border-radius:50%;border:1px solid var(--gold-400);display:grid;place-items:center;color:var(--gold-300);font-size:20px;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:var(--cream-dim);font-size:clamp(14px,1.1vw,16px)}
+.faq-cta{text-align:center;margin-top:clamp(18px,3vh,30px)}
+
+/* floating whatsapp */
+.wa-float{position:fixed;inset-inline-start:16px;bottom:calc(var(--bar-h) + 16px);z-index:35;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px -6px rgba(0,0,0,.6);transition:transform .2s,bottom .4s}
+.wa-float:hover{transform:scale(1.06)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.6s ease-out infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.bar.hide~.wa-float{bottom:16px}
+
 /* ============ RESPONSIVE ============ */
 @media (min-width:1000px) and (min-height:720px){html{scroll-snap-type:y mandatory}}
 @media (max-width:999px){
@@ -260,6 +329,16 @@ footer button{text-decoration:underline;color:var(--gold-300)}
   .card h3{font-size:22px}.card p{font-size:16px}
   .swipe-hint{display:block;text-align:center;color:var(--cream-dim);font-size:13px;margin-top:6px}
   .bar span{display:none}.bar .btn{width:100%;max-width:420px}
+  .bar{justify-content:flex-start;padding-inline-start:86px}
+  .hero{padding-bottom:calc(var(--bar-h) + 80px)}
+  .hero-trust{justify-content:center;font-size:14px}
+  .trust-track span{font-size:13px}
+  .guar div{font-size:12px}
+  .sum .t b{font-size:17px}
+  .wa-float{bottom:calc((var(--bar-h) - 52px) / 2);width:52px;height:52px}
+  .order-grid>div:last-child{order:-1}
+  .sum{gap:10px;padding:10px}.sum img{width:54px;height:54px}.sum .p{font-size:17px}
+  .bar.hide~.wa-float{bottom:16px}
   .btn{width:100%}
   .reviews{grid-template-columns:1fr;gap:10px;max-width:none}
   .days{flex-wrap:nowrap;overflow-x:auto;margin-inline:-6px;padding:2px 6px 8px;scrollbar-width:none}
@@ -272,6 +351,7 @@ footer button{text-decoration:underline;color:var(--gold-300)}
   .reveal{opacity:1;transform:none;transition:none}
   .play i{animation:none}
   .btn,.card{transition:none}
+  .btn-gold::after,.wa-float::after,.trust-track{animation:none}
 }
 </style>
 
@@ -301,6 +381,7 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8z"/><path d="M8.8 7.1c-.2 0-.5 0-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5z"/></symbol></svg>
 <div class="progress" id="progress"></div>
 
 <header class="top">
@@ -317,19 +398,27 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
     <div>
       <span class="eyebrow reveal"><span class="latin">Sandya Elegance</span> تقدم</span>
       <h1 class="gold reveal" style="--i:1">باك الريحان الملكي</h1>
-      <p class="sub reveal" style="--i:2">مجموعة العناية الطبيعية الفاخرة — 9 منتجات مختارة بعناية</p>
-      <p class="sub2 reveal" style="--i:3">من الطبيعة إلى يديكِ، بلمسة مغربية أصيلة</p>
+      <p class="sub reveal" style="--i:2">9 منتجات طبيعية للعناية بالبشرة والشعر في علبة هدية فاخرة — كتوصلكِ لباب الدار، وما كتخلصي حتى تستلمي.</p>
+      <p class="sub2 reveal" style="--i:3">1500 درهم بدل 2000 · توفّري 500 درهم اليوم</p>
       <div class="cta reveal" style="--i:4">
-        <a class="btn btn-gold" href="#order">اطلبي الآن — الدفع عند الاستلام</a>
-        <a class="btn btn-ghost" href="#contents">اكتشفي المنتجات</a>
+        <a class="btn btn-gold" href="#order">اطلبي الباك ديالكِ — الدفع عند الاستلام</a>
+        <a class="btn btn-ghost" href="#contents">شوفي شنو كاين فالباك</a>
       </div>
-      <p class="note reveal" style="--i:5">توصيل لجميع مدن المغرب · الدفع عند الاستلام</p>
+      <div class="hero-trust reveal" style="--i:5">
+        <span>ما كتخلصي والو قبل الاستلام</span>
+        <span>توصيل لجميع المدن</span>
+        <a href="#reviews">آراء حقيقية من زبوناتنا</a>
+      </div>
     </div>
     <div class="arch reveal" style="--i:2">
       <img src="images/hero-pack.jpg" alt="علبة باك الريحان الملكي مفتوحة وبداخلها منتجات Sandya Elegance" width="1024" height="1024">
       <div class="seal"><b>9</b><span>منتجات<br>طبيعية</span></div>
     </div>
   </div>
+  <div class="trust" aria-hidden="true"><div class="trust-track">
+    <div><span>الدفع عند الاستلام</span><span>توصيل لجميع مدن المغرب</span><span>تأكيد الطلب معكِ على واتساب</span><span>علبة هدية فاخرة</span><span>دليل الاستعمال داخل العلبة</span><span>بياناتكِ محمية — القانون 09-08</span></div>
+    <div><span>الدفع عند الاستلام</span><span>توصيل لجميع مدن المغرب</span><span>تأكيد الطلب معكِ على واتساب</span><span>علبة هدية فاخرة</span><span>دليل الاستعمال داخل العلبة</span><span>بياناتكِ محمية — القانون 09-08</span></div>
+  </div></div>
 </section>
 
 <!-- ============ SLIDE: VIDEO ============ -->
@@ -343,7 +432,7 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
       <span class="eyebrow reveal" style="--i:1">شاهدي الفيديو</span>
       <h2 class="gold reveal" style="--i:2">تعرّفي على باك الريحان بالصوت والصورة</h2>
       <p class="reveal" style="--i:3">دقيقة وربع نشرح لكِ فيها الباك ومحتوياته وطريقة الطلب.</p>
-      <a class="num gold reveal" style="--i:4" href="tel:+212627236577">06.27.23.65.77</a>
+      <a class="num gold reveal" style="--i:4" href="tel:+212632658522">06 32 65 85 22</a>
       <div class="cta reveal" style="--i:5">
         <a class="btn btn-gold" href="#order">اطلبي الباك الآن</a>
         <a class="btn btn-ghost" href="#booking">احجزي موعداً</a>
@@ -450,12 +539,16 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
     <div class="head center">
       <span class="eyebrow reveal">آراء العملاء</span>
       <h2 class="gold reveal" style="--i:1">ثقة زبوناتنا من كل المغرب</h2>
+      <p class="reveal" style="--i:2;color:var(--cream-dim);margin-top:6px">لقطات حقيقية من رسائل زبوناتنا بعد ما جربو الباك — بلا تعديل</p>
     </div>
     <div class="reviews">
       <figure class="review reveal" style="--i:1"><img src="images/reviews/1.jpeg" alt="رسالة زبونة عن شامبو الريحان" loading="lazy"><div class="ph"><b>1</b>صورة الرأي الأول</div></figure>
       <figure class="review reveal" style="--i:2"><img src="images/reviews/2.jpeg" alt="رسالة زبونة عن كحل الملكة" loading="lazy"><div class="ph"><b>2</b>صورة الرأي الثاني</div></figure>
       <figure class="review reveal" style="--i:3"><img src="images/reviews/3.jpeg" alt="رسالة زبونة عن الغسول الحميمي وكريم الجسم" loading="lazy"><div class="ph"><b>3</b>صورة الرأي الثالث</div></figure>
       <figure class="review reveal" style="--i:4"><img src="images/reviews/4.jpeg" alt="رسالة زبونة عن البخور وصابونة المناطق الحساسة" loading="lazy"><div class="ph"><b>4</b>صورة الرأي الرابع</div></figure>
+    </div>
+    <div class="rev-cta reveal" style="--i:5">
+      <a class="btn btn-gold" href="#order">بغيت نجرب الباك بحالهم</a>
     </div>
   </div>
 </section>
@@ -490,16 +583,35 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
           <div class="field"><input id="bPhone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="06XXXXXXXX" aria-label="رقم الهاتف"><span class="err">رقم مغربي صحيح (06/07)</span></div>
         </div>
         <p class="pick-err">يرجى اختيار اليوم والساعة</p>
-        <button class="btn btn-gold" type="submit">تأكيد طلب الموعد</button>
+        <button class="btn btn-wa" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>احجزي الموعد عبر واتساب</button>
       </form>
       <div class="book-done" aria-live="polite">
-        <h3 class="gold">خطوة أخيرة</h3>
-        <p>أرسلي طلب الموعد عبر واتساب. الموعد يصبح مؤكداً بعد ردّنا عليكِ.</p>
+        <h3 class="gold">تقريباً سالينا!</h3>
+        <p>تحلّ ليكِ واتساب بطلب الموعد — <b>اضغطي «إرسال»</b>، والموعد كيتأكد ملي نجاوبوكِ.</p>
         <div class="summary" id="bookSummary"></div>
-        <a class="btn btn-gold" id="bookWa" href="#" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+        <a class="btn btn-wa" id="bookWa" href="#" target="_blank" rel="noopener">ما تحلّش واتساب؟ اضغطي هنا</a>
         <br><button class="link" type="button" id="editBook">تعديل الموعد</button>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE: FAQ ============ -->
+<section class="slide" id="faq" data-title="أسئلة متكررة">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow reveal">أسئلة متكررة</span>
+      <h2 class="gold reveal" style="--i:1">عندكِ سؤال؟ هاهو الجواب</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal" style="--i:1" open><summary>واش خاصني نخلص شي حاجة قبل ما يوصلني الطلب؟</summary><p>لا، والو. كتخلصي 1500 درهم غير ملي كتوصلكِ العلبة لباب الدار. ما كنطلبو منكِ حتى بطاقة بنكية.</p></details>
+      <details class="reveal" style="--i:2"><summary>كيفاش كيتأكد الطلب ديالي؟</summary><p>كتعمري الاسم والرقم والمدينة، كيتحل ليكِ واتساب بالطلب واجد، كتصيفطيه، ومن بعد كنتواصلو معاكِ باش نأكدو العنوان ووقت التوصيل.</p></details>
+      <details class="reveal" style="--i:3"><summary>واش كتوصلو لمدينتي؟</summary><p>إيه، كنوصلو لجميع مدن المغرب. كنأكدو معاكِ موعد التوصيل فاش كنتواصلو بيكِ.</p></details>
+      <details class="reveal" style="--i:4"><summary>كيفاش نعرف نستعمل كل منتج؟</summary><p>داخل العلبة كاين دليل كيشرح كل منتج وطريقة استعماله. وإلا بقا عندكِ أي سؤال، صيفطي لينا فواتساب.</p></details>
+      <details class="reveal" style="--i:5"><summary>نقدر نسول قبل ما نطلب؟</summary><p>طبعاً. صيفطي لينا ميساج فواتساب على <a href="https://wa.me/212632658522" dir="ltr" style="color:var(--gold-300)">06 32 65 85 22</a> وغادي نجاوبوكِ.</p></details>
+      <details class="reveal" style="--i:6"><summary>واش البيانات ديالي فأمان؟</summary><p>إيه. كنستعملو الاسم والرقم والعنوان غير باش نوصلو ليكِ الطلب، وما كنعطيوهم لحتى شي حد آخر — طبقاً للقانون المغربي 09-08.</p></details>
+    </div>
+    <div class="faq-cta reveal" style="--i:7"><a class="btn btn-gold" href="#order">مقتنعة؟ اطلبي الباك دابا</a></div>
   </div>
 </section>
 
@@ -509,33 +621,42 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
     <div class="order-grid" id="orderGrid">
       <div class="order-side">
         <span class="eyebrow reveal">اطلبي الآن</span>
-        <h2 class="gold reveal" style="--i:1">أكملي طلبك في دقيقة واحدة</h2>
-        <ul class="reveal" style="--i:2">
-          <li>باك الريحان الملكي — 9 منتجات</li>
-          <li>1500 درهم بدل 2000 درهم</li>
-          <li>الدفع عند الاستلام</li>
-        </ul>
+        <h2 class="gold reveal" style="--i:1">3 خانات… والباك فالطريق ليكِ</h2>
+        <ol class="how reveal" style="--i:2">
+          <li><b>1</b><div><strong>عمّري الاسم، الرقم والمدينة</strong><span>كتاخد أقل من دقيقة</span></div></li>
+          <li><b>2</b><div><strong>صيفطي الطلب فواتساب</strong><span>كيتحل ليكِ بالرسالة واجدة — غير اضغطي «إرسال»</span></div></li>
+          <li><b>3</b><div><strong>كتستلمي وكتخلصي</strong><span>كنأكدو معاكِ التوصيل، والخلاص عند الباب</span></div></li>
+        </ol>
         <div class="contact reveal" style="--i:3">
-          <span>للتواصل معنا مباشرة:</span>
-          <a href="tel:+212627236577">+212 627 236 577</a>
+          <span>بغيتي تهضري مع شي واحد قبل؟</span>
+          <a href="https://wa.me/212632658522" target="_blank" rel="noopener" style="direction:rtl">واتساب: <span dir="ltr">06 32 65 85 22</span></a>
           <a href="mailto:ayoubabousandia@gmail.com">ayoubabousandia@gmail.com</a>
         </div>
       </div>
       <div class="reveal" style="--i:2">
         <form id="orderForm" novalidate>
-          <h3>بيانات الطلب</h3>
-          <p>أدخلي بياناتك وسنتواصل معكِ في أقرب وقت</p>
-          <div class="field"><label for="fName">الاسم الكامل</label><input id="fName" name="name" autocomplete="name" placeholder="مثال: فاطمة الزهراء"><span class="err">يرجى إدخال الاسم الكامل</span></div>
-          <div class="field"><label for="fCity">المدينة / العنوان</label><input id="fCity" name="city" autocomplete="street-address" placeholder="مثال: الدار البيضاء، حي المعاريف"><span class="err">يرجى إدخال العنوان</span></div>
-          <div class="field"><label for="fPhone">رقم الهاتف (06 / 07)</label><input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="06XXXXXXXX"><span class="err">يرجى إدخال رقم هاتف مغربي صحيح (06/07)</span></div>
-          <button class="btn btn-gold" type="submit">تأكيد الطلب — الدفع عند الاستلام</button>
-          <p class="lock">بياناتك محمية — لن تُستخدم إلا للتواصل بشأن طلبك</p>
+          <div class="sum">
+            <img src="images/products/thumb-10.jpg" alt="" width="160" height="160">
+            <div class="t"><b>باك الريحان الملكي</b>9 منتجات + علبة هدية + دليل الاستعمال</div>
+            <div class="p"><s>2000 درهم</s>1500 درهم<br><span class="save">توفّري 500</span></div>
+          </div>
+          <div class="field"><label for="fName">الاسم الكامل</label><input id="fName" name="name" autocomplete="name" enterkeyhint="next" placeholder="مثال: فاطمة الزهراء"><span class="err">عافاكِ دخلي الاسم</span></div>
+          <div class="field"><label for="fPhone">رقم الهاتف</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" dir="ltr" placeholder="06 XX XX XX XX"><span class="err">دخلي رقم مغربي صحيح (06 أو 07)</span></div>
+          <div class="field"><label for="fCity">المدينة والحي</label><input id="fCity" name="city" autocomplete="address-level2" enterkeyhint="send" placeholder="مثال: الدار البيضاء، المعاريف"><span class="err">عافاكِ دخلي المدينة</span></div>
+          <button class="btn btn-wa" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>أكّدي الطلب عبر واتساب</button>
+          <p class="lock">🔒 ما كتخلصي والو دابا — الخلاص عند الاستلام فقط</p>
+          <div class="guar">
+            <div><b>الدفع</b>عند الاستلام</div>
+            <div><b>التوصيل</b>لجميع المدن</div>
+            <div><b>التأكيد</b>معاكِ فواتساب</div>
+          </div>
         </form>
         <div class="done" id="done" aria-live="polite">
-          <h3>خطوة أخيرة</h3>
-          <p>أرسلي طلبكِ عبر واتساب ليصلنا مباشرة، وسنتواصل معكِ لتأكيد التوصيل.</p>
-          <div class="summary" id="summary"></div>
-          <a class="btn btn-gold" id="waLink" href="#" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+          <div class="ok" aria-hidden="true"></div>
+          <h3>تسجّل الطلب ديالكِ!</h3>
+          <span class="ref" id="orderRef"></span>
+          <p>تحلّ ليكِ واتساب بالطلب واجد — <b>غير اضغطي «إرسال»</b> باش يوصلنا، ومن بعد كنتواصلو معاكِ لتأكيد التوصيل.</p>
+          <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">ما تحلّش واتساب؟ اضغطي هنا</a>
           <br><button class="link" type="button" id="editOrder">تعديل البيانات</button>
         </div>
       </div>
@@ -553,6 +674,7 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
   <span>عرض محدود −25%</span>
   <a class="btn btn-gold" href="#order">اطلبي الآن — 1500 درهم</a>
 </div>
+<a class="wa-float" id="waFloat" href="https://wa.me/212632658522?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B1%D9%8A%D8%AD%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A" target="_blank" rel="noopener" aria-label="راسلينا على واتساب"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <!-- ============ PRIVACY MODAL ============ -->
 <div class="modal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
@@ -566,7 +688,7 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
     <h4>من يطّلع عليها</h4>
     <p>فريق Sandya Elegance وشركة التوصيل المكلفة بإيصال طلبكِ. لا نبيع بياناتكِ ولا نشاركها مع أي طرف آخر.</p>
     <h4>حقوقكِ</h4>
-    <p>يمكنكِ طلب الاطلاع على بياناتكِ أو تصحيحها أو حذفها عبر الهاتف <span dir="ltr">+212 627 236 577</span> أو البريد <span dir="ltr">ayoubabousandia@gmail.com</span>.</p>
+    <p>يمكنكِ طلب الاطلاع على بياناتكِ أو تصحيحها أو حذفها عبر الهاتف <span dir="ltr">+212 632 658 522</span> أو البريد <span dir="ltr">ayoubabousandia@gmail.com</span>.</p>
     <button class="btn btn-ghost" type="button" id="closePrivacy">إغلاق</button>
   </div>
 </div>
@@ -616,16 +738,48 @@ document.querySelectorAll('.review img').forEach(img=>{
   if(img.complete&&img.naturalWidth===0&&img.currentSrc) miss();
 });
 
-/* ============ ORDER FORM -> WHATSAPP ============ */
-const WHATSAPP='212627236577';
-const form=document.getElementById('orderForm'), grid=document.getElementById('orderGrid');
-const f={name:fName,city:fCity,phone:fPhone};
+/* ============ CONFIG ============ */
+const WHATSAPP='212632658522';
+/* Optional: paste a Google Apps Script web-app URL here to also save every lead
+   to your Google Sheet (so no lead is lost if the customer doesn't press Send). */
+const SHEET_WEBHOOK='';
+
+/* ============ HELPERS ============ */
+const track_=(...a)=>{ if(typeof window.fbq==='function') window.fbq(...a); };
+const normPhone=v=>{ let d=String(v).replace(/[^\d+]/g,'').replace(/^\+/,'');
+  if(d.startsWith('00212')) d=d.slice(5); else if(d.startsWith('212')) d=d.slice(3);
+  if(/^[67]\d{8}$/.test(d)) d='0'+d; return d; };
 const valid={
   name:v=>v.trim().length>=3,
-  city:v=>v.trim().length>=3,
-  phone:v=>/^0[67]\d{8}$/.test(v.replace(/[\s.-]/g,''))
+  city:v=>v.trim().length>=2,
+  phone:v=>/^0[67]\d{8}$/.test(normPhone(v))
 };
+const waUrl=text=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);
+const isMobile=matchMedia('(pointer:coarse)').matches;
+/* Opens WhatsApp right away. On phones we navigate (works inside the Facebook /
+   Instagram in-app browser, where pop-ups are blocked); on desktop a new tab. */
+const openWa=url=>{
+  if(isMobile){ setTimeout(()=>{location.href=url;},350); }
+  else { const w=window.open(url,'_blank'); if(w){ try{w.opener=null;}catch(e){} } else setTimeout(()=>{location.href=url;},350); }
+};
+const saveLead=data=>{
+  if(!SHEET_WEBHOOK) return;
+  try{ fetch(SHEET_WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}); }catch(e){}
+};
+
+/* ============ ORDER FORM -> WHATSAPP (one step) ============ */
+const form=document.getElementById('orderForm'), grid=document.getElementById('orderGrid');
+const f={name:fName,phone:fPhone,city:fCity};
 Object.keys(f).forEach(k=>f[k].addEventListener('input',()=>f[k].closest('.field').classList.remove('bad')));
+let checkoutTracked=false, orderId=null;
+const trackStartOrder=()=>{
+  if(checkoutTracked) return;
+  checkoutTracked=true;
+  track_('track','InitiateCheckout',{value:1500,currency:'MAD'});
+};
+document.querySelectorAll('a[href="#order"]').forEach(a=>a.addEventListener('click',trackStartOrder));
+Object.values(f).forEach(i=>i.addEventListener('focus',trackStartOrder,{once:true}));
+
 form.addEventListener('submit',e=>{
   e.preventDefault();
   let ok=true, first=null;
@@ -635,30 +789,30 @@ form.addEventListener('submit',e=>{
     if(!good){ok=false; first=first||f[k];}
   });
   if(!ok){first.focus();return;}
-  const text='طلب جديد: باك الريحان الملكي (1500 درهم)\nالاسم: '+f.name.value.trim()+'\nالمدينة / العنوان: '+f.city.value.trim()+'\nالهاتف: '+f.phone.value.trim()+'\nالدفع عند الاستلام';
-  document.getElementById('summary').textContent=text;
-  document.getElementById('waLink').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);
-  orderId='order-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
-  purchaseTracked=false;
+  const phone=normPhone(f.phone.value);
+  const ref='SE-'+Date.now().toString(36).slice(-4).toUpperCase()+Math.floor(10+Math.random()*90);
+  const text='السلام عليكم، بغيت نأكد الطلب ديالي ✅\n'+
+    'رقم الطلب: '+ref+'\n'+
+    'المنتج: باك الريحان الملكي (9 منتجات)\n'+
+    'الثمن: 1500 درهم — الدفع عند الاستلام\n'+
+    'الاسم: '+f.name.value.trim()+'\n'+
+    'الهاتف: '+phone+'\n'+
+    'المدينة: '+f.city.value.trim();
+  const url=waUrl(text);
+  document.getElementById('orderRef').textContent=ref;
+  document.getElementById('waLink').href=url;
   grid.classList.add('ordered');
+  document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+  if(orderId!==ref){
+    orderId=ref;
+    track_('track','Lead',{value:1500,currency:'MAD',content_name:'Pack Rihan Royal'},{eventID:'lead-'+ref});
+    track_('track','Purchase',{value:1500,currency:'MAD'},{eventID:ref});
+    saveLead({ref,type:'order',name:f.name.value.trim(),phone,city:f.city.value.trim(),price:1500,date:new Date().toISOString(),page:location.href});
+  }
+  openWa(url);
 });
 document.getElementById('editOrder').addEventListener('click',()=>grid.classList.remove('ordered'));
-
-/* ============ META PIXEL EVENTS ============ */
-const track_=(...a)=>{ if(typeof window.fbq==='function') window.fbq(...a); };
-let checkoutTracked=false, purchaseTracked=false, orderId=null;
-const trackStartOrder=()=>{
-  if(checkoutTracked) return;
-  checkoutTracked=true;
-  track_('track','InitiateCheckout',{value:1500,currency:'MAD'});
-};
-document.querySelectorAll('a[href="#order"]').forEach(a=>a.addEventListener('click',trackStartOrder));
-Object.values(f).forEach(i=>i.addEventListener('focus',trackStartOrder,{once:true}));
-document.getElementById('waLink').addEventListener('click',()=>{
-  if(purchaseTracked||!orderId) return;
-  purchaseTracked=true;
-  track_('track','Purchase',{value:1500,currency:'MAD'},{eventID:orderId});
-});
+document.getElementById('waFloat').addEventListener('click',()=>track_('track','Contact'));
 
 /* ============ PRODUCT SLIDER ============ */
 const track=document.getElementById('track'), frames=[...track.children], thumbs=[...document.getElementById('thumbs').children];
@@ -713,10 +867,15 @@ document.getElementById('bookForm').addEventListener('submit',e=>{
   book.classList.toggle('bad-pick',!okPick);
   if(!okPick) return;
   if(!okN){bName.focus();return;} if(!okP){bPhone.focus();return;}
-  const text='طلب موعد استشارة\nاليوم: '+pick.day+'\nالساعة: '+pick.slot+'\nطريقة التواصل: '+pick.mode+'\nالاسم: '+bName.value.trim()+'\nالهاتف: '+bPhone.value.trim();
+  const phone=normPhone(bPhone.value);
+  const text='السلام عليكم، بغيت نحجز موعد استشارة 📅\nاليوم: '+pick.day+'\nالساعة: '+pick.slot+'\nطريقة التواصل: '+pick.mode+'\nالاسم: '+bName.value.trim()+'\nالهاتف: '+phone;
+  const url=waUrl(text);
   document.getElementById('bookSummary').textContent=text;
-  document.getElementById('bookWa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);
+  document.getElementById('bookWa').href=url;
   book.classList.add('booked');
+  track_('track','Schedule');
+  saveLead({type:'booking',name:bName.value.trim(),phone,day:pick.day,slot:pick.slot,mode:pick.mode,date:new Date().toISOString(),page:location.href});
+  openWa(url);
 });
 document.getElementById('editBook').addEventListener('click',()=>book.classList.remove('booked'));
 
