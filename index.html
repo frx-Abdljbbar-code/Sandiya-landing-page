@@ -9,7 +9,7 @@
 <meta property="og:description" content="احجزي استشارتكِ على واتساب. التوصيل للمغرب، إسبانيا وفرنسا.">
 <meta property="og:image" content="https://abou-sandia.vercel.app/images/hero-pack.jpg">
 <meta name="theme-color" content="#061b14">
-<link rel="preload" as="image" href="images/hero-pack.jpg">
+<link rel="preload" as="image" href="images/hero-portrait.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -83,7 +83,8 @@ h2{font-size:clamp(30px,4.2vw,58px);margin-top:8px}
 .note{margin-top:16px;font-size:14px;color:var(--cream-dim)}
 .arch{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:4/5;border-radius:999px 999px 18px 18px;padding:10px;border:1px solid var(--line)}
 .arch::before{content:"";position:absolute;inset:-14px;border-radius:999px 999px 26px 26px;border:1px solid rgba(236,201,101,.12)}
-.arch img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 10px 10px}
+.arch picture{display:block;width:100%;height:100%}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;border-radius:999px 999px 10px 10px}
 .seal{position:absolute;inset-block-end:22px;inset-inline-start:-18px;width:112px;height:112px;border-radius:50%;background:var(--gold-grad);color:#1c1503;display:grid;place-content:center;text-align:center;font-weight:700;line-height:1.15;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transform:rotate(-8deg)}
 .seal b{font-family:var(--f-display);font-size:40px;line-height:1}
 .seal span{font-size:13px}
@@ -432,7 +433,7 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
       </div>
     </div>
     <div class="arch reveal" style="--i:2">
-      <img src="images/hero-pack.jpg" alt="علبة باك الريحان الملكي مفتوحة وبداخلها منتجات Sandya Elegance" width="1024" height="1024">
+      <picture><source srcset="images/hero-portrait.webp" type="image/webp"><img src="images/hero-portrait.jpg" alt="Abou Sandia" width="720" height="900" fetchpriority="high"></picture>
       <div class="seal"><b>9</b><span>منتجات<br>طبيعية</span></div>
     </div>
   </div>
