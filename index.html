@@ -546,7 +546,7 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
       <span class="eyebrow reveal">الاستشارة الخاصة</span>
       <h2 class="gold reveal" style="--i:1">كيفاش كتدوز الاستشارة؟</h2>
       <div class="steps3">
-        <div class="reveal" style="--i:2"><b>1</b><h3>صيفطي الطلب</h3><p>الاسم، البلد، الرقم وشنو كتقلبي عليه — أقل من دقيقة.</p></div>
+        <div class="reveal" style="--i:2"><b>1</b><h3>صيفطي الطلب</h3><p>الاسم، البلد، الرقم والمدينة — أقل من دقيقة.</p></div>
         <div class="reveal" style="--i:3"><b>2</b><h3>نهضرو معاكِ</h3><p>على واتساب أو بمكالمة: كنفهمو احتياج بشرتكِ وشعركِ وكنشرحو ليكِ كل منتج فالباك.</p></div>
         <div class="reveal" style="--i:4"><b>3</b><h3>كتقرري براحتكِ</h3><p>الثمن، التوصيل لبلادكِ وطريقة الأداء كنوضحوهم ليكِ فالخاص قبل أي التزام.</p></div>
       </div>
@@ -603,7 +603,7 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
         <span class="eyebrow reveal">احجزي استشارتكِ</span>
         <h2 class="gold reveal" style="--i:1">دقيقة وحدة… ونتواصلو معاكِ</h2>
         <ol class="how reveal" style="--i:2">
-          <li><b>1</b><div><strong>عمّري المعلومات ديالكِ</strong><span>الاسم، البلد، الرقم وشنو كتحتاجي</span></div></li>
+          <li><b>1</b><div><strong>عمّري المعلومات ديالكِ</strong><span>الاسم، البلد، الرقم والمدينة</span></div></li>
           <li><b>2</b><div><strong>صيفطي الطلب فواتساب</strong><span>كيتحل ليكِ بالرسالة واجدة — غير اضغطي «إرسال»</span></div></li>
           <li><b>3</b><div><strong>كنتواصلو معاكِ</strong><span>كنعطيوكِ الثمن والتفاصيل فالخاص، وكتقرري براحتكِ</span></div></li>
         </ol>
@@ -630,18 +630,6 @@ src="https://www.facebook.com/tr?id=1841287127164615&ev=PageView&noscript=1"
             </select><span class="err">عافاكِ اختاري البلد</span></div>
           <div class="field"><label for="fPhone">رقم الواتساب</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" dir="ltr" placeholder="+34 6XX XX XX XX"><span class="err">دخلي رقم صحيح (مع رمز البلد إلا كان من الخارج)</span></div>
           <div class="field"><label for="fCity">المدينة</label><input id="fCity" name="city" autocomplete="address-level2" enterkeyhint="done" placeholder="مثال: برشلونة، ليون، الدار البيضاء"><span class="err">عافاكِ دخلي المدينة</span></div>
-          <div class="field"><label>شنو كتهمكِ أكثر؟</label>
-            <div class="needs" id="needs" role="group" aria-label="شنو كتهمكِ أكثر">
-              <button type="button" class="chip" aria-pressed="false" data-v="العناية بالبشرة">البشرة</button>
-              <button type="button" class="chip" aria-pressed="false" data-v="العناية بالشعر">الشعر</button>
-              <button type="button" class="chip" aria-pressed="false" data-v="هدية">هدية لشي حد</button>
-              <button type="button" class="chip" aria-pressed="false" data-v="الباك كامل">الباك كامل</button>
-            </div></div>
-          <div class="field"><label>كيفاش تبغي نتواصلو معاكِ؟</label>
-            <div class="consult-modes" id="cModes" role="group" aria-label="طريقة التواصل">
-              <button type="button" class="chip" aria-pressed="true" data-v="رسائل واتساب">رسائل واتساب</button>
-              <button type="button" class="chip" aria-pressed="false" data-v="مكالمة">مكالمة</button>
-            </div></div>
           <button class="btn btn-wa" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>احجزي استشارتكِ عبر واتساب</button>
           <p class="lock">🔒 ما كتخلصي والو دابا — كنعطيوكِ الثمن والتفاصيل فواتساب أولاً</p>
           <div class="guar">
@@ -789,17 +777,6 @@ const COUNTRY_NAME={MA:'المغرب',ES:'إسبانيا',FR:'فرنسا',OT:'ب
 const PH={MA:'06 XX XX XX XX',ES:'+34 6XX XX XX XX',FR:'+33 6 XX XX XX XX',OT:'+XX XXX XXX XXX'};
 fCountry.addEventListener('change',()=>{ fPhone.placeholder=PH[fCountry.value]||PH.ES; });
 Object.keys(f).forEach(k=>f[k].addEventListener(k==='country'?'change':'input',()=>f[k].closest('.field').classList.remove('bad')));
-const cPick={needs:new Set(),mode:'رسائل واتساب'};
-document.getElementById('needs').addEventListener('click',e=>{
-  const b=e.target.closest('.chip'); if(!b) return;
-  const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on);
-  on?cPick.needs.add(b.dataset.v):cPick.needs.delete(b.dataset.v);
-});
-const cModes=document.getElementById('cModes');
-cModes.addEventListener('click',e=>{
-  const b=e.target.closest('.chip'); if(!b) return;
-  cModes.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b)); cPick.mode=b.dataset.v;
-});
 let startTracked=false, orderId=null;
 const trackStart=()=>{ if(startTracked) return; startTracked=true; track_('track','InitiateCheckout',{content_category:'consultation'}); };
 Object.values(f).forEach(i=>i.addEventListener('focus',trackStart,{once:true}));
@@ -815,14 +792,11 @@ form.addEventListener('submit',e=>{
   if(!ok){first.focus();return;}
   const country=f.country.value, phone='+'+normPhone(f.phone.value,country);
   const ref='AS-'+Date.now().toString(36).slice(-4).toUpperCase()+Math.floor(10+Math.random()*90);
-  const needs=[...cPick.needs].join('، ')||'باغية نعرف أكثر';
   const text='السلام عليكم 🌿 بغيت نحجز استشارة على باك الريحان الملكي\n'+
     'رقم الطلب: '+ref+'\n'+
     'الاسم: '+f.name.value.trim()+'\n'+
     'البلد: '+COUNTRY_NAME[country]+' — '+f.city.value.trim()+'\n'+
-    'الهاتف: '+phone+'\n'+
-    'كيهمني: '+needs+'\n'+
-    'التواصل: '+cPick.mode;
+    'الهاتف: '+phone;
   const url=waUrl(text);
   document.getElementById('orderRef').textContent=ref;
   document.getElementById('waLink').href=url;
@@ -831,7 +805,7 @@ form.addEventListener('submit',e=>{
   if(orderId!==ref){
     orderId=ref;
     track_('track','Lead',{content_name:'Consultation Pack Rayhane',content_category:country},{eventID:'lead-'+ref});
-    saveLead({ref,type:'consultation',name:f.name.value.trim(),country,city:f.city.value.trim(),phone,needs,mode:cPick.mode,date:new Date().toISOString(),page:location.href});
+    saveLead({ref,type:'consultation',name:f.name.value.trim(),country,city:f.city.value.trim(),phone,date:new Date().toISOString(),page:location.href});
   }
   openWa(url);
 });
