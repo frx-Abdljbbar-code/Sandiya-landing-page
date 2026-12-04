@@ -797,9 +797,24 @@ const waUrl=text=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);
 const isMobile=matchMedia('(pointer:coarse)').matches;
 /* Opens WhatsApp right away. On phones we navigate (works inside the Facebook /
    Instagram in-app browser, where pop-ups are blocked); on desktop a new tab. */
+/* Phones wait a moment so the Pixel request leaves before the page is replaced
+   (longer when the Pixel script is still loading). */
 const openWa=url=>{
-  if(isMobile){ setTimeout(()=>{location.href=url;},350); }
-  else { const w=window.open(url,'_blank'); if(w){ try{w.opener=null;}catch(e){} } else setTimeout(()=>{location.href=url;},350); }
+  const wait=(window.fbq&&window.fbq.callMethod)?400:900;
+  if(isMobile){ setTimeout(()=>{location.href=url;},window.fbq?wait:150); }
+  else { const w=window.open(url,'_blank'); if(w){ try{w.opener=null;}catch(e){} } else setTimeout(()=>{location.href=url;},wait); }
+};
+/* ============ RESULT = visitor actually sent to WhatsApp ============
+   The ad set optimizes for InitiateCheckout, so InitiateCheckout fires ONLY when
+   someone is redirected to WhatsApp (form or direct WhatsApp button), once per visit.
+   Scrolling, watching the video or tapping into the form no longer counts.
+   Lead = came through the form, Contact = used a direct WhatsApp button. */
+let waTracked=false;
+const trackWa=(how,data,eventId)=>{
+  if(waTracked) return; waTracked=true;
+  const params=Object.assign({content_name:'WhatsApp - Consultation Pack Rayhane',content_category:'whatsapp_redirect',wa_source:how},data||{});
+  track_('track','InitiateCheckout',params,eventId?{eventID:'ic-'+eventId}:undefined);
+  track_('track',how==='form'?'Lead':'Contact',params,eventId?{eventID:(how==='form'?'lead-':'contact-')+eventId}:undefined);
 };
 const saveLead=data=>{
   if(!SHEET_WEBHOOK) return;
@@ -813,9 +828,7 @@ const COUNTRY_NAME={MA:'المغرب',ES:'إسبانيا',FR:'فرنسا',OT:'ب
 const PH={MA:'06 XX XX XX XX',ES:'+34 6XX XX XX XX',FR:'+33 6 XX XX XX XX',OT:'+XX XXX XXX XXX'};
 fCountry.addEventListener('change',()=>{ fPhone.placeholder=PH[fCountry.value]||PH.ES; });
 Object.keys(f).forEach(k=>f[k].addEventListener(k==='country'?'change':'input',()=>f[k].closest('.field').classList.remove('bad')));
-let startTracked=false, orderId=null;
-const trackStart=()=>{ if(startTracked) return; startTracked=true; track_('track','InitiateCheckout',{content_category:'consultation'}); };
-Object.values(f).forEach(i=>i.addEventListener('focus',trackStart,{once:true}));
+let orderId=null;
 
 form.addEventListener('submit',e=>{
   e.preventDefault();
@@ -840,14 +853,18 @@ form.addEventListener('submit',e=>{
   document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
   if(orderId!==ref){
     orderId=ref;
-    track_('track','Lead',{content_name:'Consultation Pack Rayhane',content_category:country},{eventID:'lead-'+ref});
+    trackWa('form',{country},ref);
     saveLead({ref,source:SRC,type:'consultation',name:f.name.value.trim(),country,city:f.city.value.trim(),phone,date:new Date().toISOString(),page:location.href});
   }
   openWa(url);
 });
 document.getElementById('editOrder').addEventListener('click',()=>grid.classList.remove('ordered'));
-/* Any direct WhatsApp link click = Contact */
-document.querySelectorAll('a[href^="https://wa.me/"]:not(#waLink)').forEach(a=>a.addEventListener('click',()=>track_('track','Contact')));
+/* Direct WhatsApp buttons: count the redirect, then open WhatsApp */
+document.querySelectorAll('a[href^="https://wa.me/"]:not(#waLink)').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  trackWa(a.id==='waFloat'?'float':'link',null,Date.now().toString(36));
+  openWa(a.href);
+}));
 
 /* ============ PRODUCT SLIDER ============ */
 const track=document.getElementById('track'), frames=[...track.children], thumbs=[...document.getElementById('thumbs').children];
