@@ -426,7 +426,8 @@ function loadPixel(){
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL_ID);
   fbq('track', 'PageView');
-  fbq('track', 'ViewContent', {content_name:'Abou Sandia - Consultation Pack Rayhane', content_category:'consultation'});
+  /* No ViewContent / Lead / InitiateCheckout / Purchase here: the only result
+     event on this page is Contact, sent when a visitor goes to WhatsApp. */
 }
 if(consentGet()==='granted') loadPixel();
 </script>
@@ -839,16 +840,16 @@ const openWa=url=>{
   else { const w=window.open(url,'_blank'); if(w){ try{w.opener=null;}catch(e){} } else setTimeout(()=>{location.href=url;},wait); }
 };
 /* ============ RESULT = visitor actually sent to WhatsApp ============
-   The ad set optimizes for InitiateCheckout, so InitiateCheckout fires ONLY when
-   someone is redirected to WhatsApp (form or direct WhatsApp button), once per visit.
-   Scrolling, watching the video or tapping into the form no longer counts.
-   Lead = came through the form, Contact = used a direct WhatsApp button. */
+   ONE event only: Contact. It fires ONLY when someone is redirected to WhatsApp
+   (form submit or any direct WhatsApp button), once per visit.
+   Scrolling, watching the video or tapping into the form never counts.
+   wa_source tells which button was used (form / float / link).
+   Ad sets must optimize for the Contact event. */
 let waTracked=false;
 const trackWa=(how,data,eventId)=>{
   if(waTracked) return; waTracked=true;
   const params=Object.assign({content_name:'WhatsApp - Consultation Pack Rayhane',content_category:'whatsapp_redirect',wa_source:how},data||{});
-  track_('track','InitiateCheckout',params,eventId?{eventID:'ic-'+eventId}:undefined);
-  track_('track',how==='form'?'Lead':'Contact',params,eventId?{eventID:(how==='form'?'lead-':'contact-')+eventId}:undefined);
+  track_('track','Contact',params,eventId?{eventID:'contact-'+eventId}:undefined);
 };
 const saveLead=data=>{
   if(!SHEET_WEBHOOK) return;
