@@ -411,6 +411,7 @@ footer button{text-decoration:underline;color:var(--gold-300)}
 <!-- Meta Pixel Code (loads only after cookie consent) -->
 <script>
 const PIXEL_ID='1841287127164615';
+const PIXEL_ID_2='1189983597049672';
 const CONSENT_KEY='as_consent_v1';
 const consentGet=()=>{ try{return localStorage.getItem(CONSENT_KEY);}catch(e){return null;} };
 const consentSet=v=>{ try{localStorage.setItem(CONSENT_KEY,v);}catch(e){} };
@@ -425,6 +426,7 @@ function loadPixel(){
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL_ID);
+  fbq('init', PIXEL_ID_2);
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', {content_name:'Abou Sandia - Consultation Pack Rayhane', content_category:'consultation'});
 }
