@@ -408,7 +408,7 @@ footer button{text-decoration:underline;color:var(--gold-300)}
 }
 </style>
 
-<!-- Meta Pixel Code (loads only after cookie consent) -->
+<!-- Meta Pixel Code (Morocco-only traffic: loads by default; off only if the visitor opted out in the privacy section) -->
 <script>
 const PIXEL_ID='1841287127164615';
 const CONSENT_KEY='as_consent_v1';
@@ -429,7 +429,7 @@ function loadPixel(){
   /* No ViewContent / Lead / InitiateCheckout / Purchase here: the only result
      event on this page is Contact, sent when a visitor goes to WhatsApp. */
 }
-if(consentGet()==='granted') loadPixel();
+if(consentGet()!=='denied') loadPixel();
 </script>
 <!-- End Meta Pixel Code -->
 </head>
@@ -702,7 +702,7 @@ if(consentGet()==='granted') loadPixel();
       <span class="ck-ic" aria-hidden="true">🌿</span>
       <h4>خصوصيتكِ كتهمنا<small>Votre vie privée · Su privacidad</small></h4>
     </div>
-    <p>المعطيات ديالكِ محمية وما كتباعش. بموافقتكِ، كنستعملو كوكيز Meta لقياس الزيارات ديال الصفحة. والصفحة كتخدم عادي حتى إلا رفضتي.</p>
+    <p>المعطيات ديالكِ محمية وما كتباعش. كنستعملو كوكيز Meta لقياس الزيارات ديال الصفحة. تقدري ترفضي والصفحة كتخدم عادي.</p>
     <div class="row">
       <button type="button" class="ok" id="consentOk">موافقة<span>Accepter · Aceptar</span></button>
       <button type="button" class="no" id="consentNo">لا، شكراً<span>Refuser · Rechazar</span></button>
@@ -723,7 +723,7 @@ if(consentGet()==='granted') loadPixel();
     <h4>من يطّلع عليها</h4>
     <p>فريق Abou Sandia وشركة التوصيل المكلفة بإيصال طلبكِ. لا نبيع بياناتكِ ولا نشاركها مع أي طرف آخر.</p>
     <h4>الكوكيز</h4>
-    <p>إلا وافقتي، كنستعملو Meta Pixel باش نعرفو واش الإعلانات ديالنا كتجيب زوار. إلا رفضتي، الصفحة كتخدم عادي بلا هاد الكوكيز. تقدري تبدلي الاختيار ديالكِ من هاد الرابط: <a href="#" id="consentReset" style="color:var(--gold-300)">تبديل اختيار الكوكيز</a>.</p>
+    <p>كنستعملو Meta Pixel (كوكيز ديال Meta) باش نعرفو واش الإعلانات ديالنا كتجيب زوار وشحال من وحدة تواصلات معانا فواتساب. إلا ما بغيتيش، تقدري توقفيه فأي وقت والصفحة كتبقى خدامة عادي، من هاد الرابط: <a href="#" id="consentReset" style="color:var(--gold-300)">تبديل اختيار الكوكيز</a>.</p>
     <h4>حقوقكِ</h4>
     <p>يمكنكِ طلب الاطلاع على بياناتكِ أو تصحيحها أو حذفها عبر الهاتف <span dir="ltr">+212 687 786 040</span> أو البريد <span dir="ltr">ayoubabousandia@gmail.com</span>.</p>
     <button class="btn btn-ghost" type="button" id="closePrivacy">إغلاق</button>
@@ -789,9 +789,10 @@ const consentBox=document.getElementById('consent');
 /* slide the card in a moment after the page loads, so it is noticed */
 const showConsent=()=>{ consentBox.hidden=false; requestAnimationFrame(()=>requestAnimationFrame(()=>consentBox.classList.add('show'))); };
 const hideConsent=()=>{ consentBox.classList.remove('show'); setTimeout(()=>{consentBox.hidden=true;},350); };
-if(!consentGet()) setTimeout(showConsent,1200);
-document.getElementById('consentOk').addEventListener('click',()=>{ consentSet('granted'); hideConsent(); loadPixel(); });
-document.getElementById('consentNo').addEventListener('click',()=>{ consentSet('denied'); hideConsent(); });
+/* No banner on arrival: the Pixel runs by default. The card only opens from the
+   privacy section link, so a visitor can still refuse (opt-out). */
+document.getElementById('consentOk').addEventListener('click',()=>{ consentSet('granted'); hideConsent(); if(window.fbq) window.fbq('consent','grant'); loadPixel(); });
+document.getElementById('consentNo').addEventListener('click',()=>{ consentSet('denied'); hideConsent(); if(window.fbq) window.fbq('consent','revoke'); });
 document.getElementById('consentMore').addEventListener('click',()=>document.getElementById('openPrivacy').click());
 
 /* ============ TRAFFIC SOURCE (kept for this visit only) ============ */
